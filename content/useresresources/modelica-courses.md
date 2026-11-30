@@ -48,4 +48,4 @@ In this section you can see a complete modelica course, divided in 12 lessons, p
 * It contains explanations about basic concepts of control theory along with Modelica exercises
 * Observer models, Kalman filter, and linearization of non-linear problems are some of the topics in the course used in control of pendulum, DC motor, and tank system models among others
 
-![](/images/stories/modelica/drcontrol.png)
+![DrControl in OMNotebook](/images/stories/modelica/drcontrol.png)
