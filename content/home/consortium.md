@@ -3,7 +3,7 @@ title: "Open Source Modelica Consortium"
 weight: 1
 ---
 
-[![Consortium](/images/stories/modelica/consortium.jpg)](/home/consortium)
+![Consortium](/images/stories/modelica/consortium.jpg)
 
 We invite all interested to participate in the work and join the consortium!
 
@@ -12,9 +12,9 @@ We invite all interested to participate in the work and join the consortium!
 OSMC is a non-profit, non-governmental organization and research institute in the area of cyber-physical systems, with the aim of developing and promoting the development and usage of the OpenModelica open source implementation of the Modelica computer language (also named Modelica modeling language), and related standards including [FMI](https://fmi-standard.org/), [SSP](https://ssp-standard.org), [DCP](https://dcp-standard.org/), as well as OpenModelica associated [open-source tools and libraries](/openmodelicaworld/tools), collectively named the OpenModelica Environment, in the following referred to as OpenModelica.
 
 OpenModelica is available for commercial and non-commercial usage under the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html) licences and under the conditions of the OSMC Public License, as defined in the [OSMC Bylaws](/images/docs/OpenSourceModelicaConsortium-bylaws-260610-v29.pdf) and [OSMC Bylaws(signed)](/images/docs/OpenSourceModelicaConsortium-bylaws-260610-v29-signed.pdf).
-It is the aim of OSMC, within the imitations of its available resources, to provide support and maintenance of OpenModelica, to support to publication on the web, and to coordinate contributions to OpenModelica.
+It is the aim of OSMC, within the limitations of its available resources, to provide support and maintenance of OpenModelica, to support to publication on the web, and to coordinate contributions to OpenModelica.
 
-It is intended for OMSC to have good cooperation with [Modelica Association](https://www.modelica.org/), the organization that develops and standardizes the Modelica Language and the Modelica Standard Library.
+It is intended for OSMC to have good cooperation with [Modelica Association](https://www.modelica.org/), the organization that develops and standardizes the Modelica Language and the Modelica Standard Library.
 [To clarify: the aim of OSMC is the further development of the OpenModelica implementation, not the Modelica Language or the Modelica standard library which are handled by the Modelica Association.]
 
 ---
@@ -39,7 +39,7 @@ The current board:
 - Peter Fritzson, Vice Director, Linköping University, Sweden
 - Bernhard Bachmann, Hochschule Bielefeld, Germany
 - Audrey Jardin, EDF, Paris, France
-- Adrien Guironnet,, RTE-France, Paris, France
+- Adrien Guironnet, RTE-France, Paris, France
 - Juha Kortelainen, VTT, Finland
 - Arne Speerforck, TuTech, Hamburg University of Technology, Germany
 - Niklas Worschech, Bosch Rexroth, Germany
@@ -162,13 +162,13 @@ The levels of the sponsorship annual fees are determined once a year by the Annu
     </thead>
     <tbody>
         <tr><td>Gold</td><td>≥ 20 000 €</td><td>≥ 1.0</td></tr>
-        <tr><td>Silver</td><td>≥ 10 000, &lt; 20 000 €</td><td>&gt; 1/2, &lt; 1.0</td></tr>
+        <tr><td>Silver</td><td>≥ 10 000 €, &lt; 20 000 €</td><td>&gt; 1/2, &lt; 1.0</td></tr>
     </tbody>
 </table>
 
 ### Individual Membership
 
-An individual who so wishes, and who has made a significant contribution to OpenModelica during he previous two years or the current year, can get a Level 1 individual membership for the current ear for free, after decision by the Director, and after having signed a [membership application form](/images/docs/OSMC-individual-member-application-form.pdf).
+An individual who so wishes, and who has made a significant contribution to OpenModelica during the previous two years or the current year, can get a Level 1 individual membership for the current year for free, after decision by the Director, and after having signed a [membership application form](/images/docs/OSMC-individual-member-application-form.pdf).
 Individuals who are Level 1 members but have not made any further contribution to OpenModelica during the previous two years or current year, should automatically lose their membership, if they do not decide to become Level 2 members and pay the Level 2 membership fee for individual members.
 Notification message should be sent to such members before they lose their membership *[to give them a chance to respond and possibly make a contribution to keep their membership].*
 
@@ -291,7 +291,7 @@ The OSMC board may decide to extend the scope of the MSA with respect to library
 - Linköping University, Sweden
 - Linnaeus University, Sweden
 - University of Leuven, SySi group, Heverlee, Belgium
-- University of Maryland, System Enginerring, USA
+- University of Maryland, System Engineering, USA
 - University of Maryland, CEEE, USA
 - Politecnico di Milano, Italy
 - Mälardalen University, Sweden
@@ -419,16 +419,3 @@ Apply for membership or read the OSMC bylaws or OSMC-PL License.
 ## Contact {#contact}
 
 To contact us: [OpenModelica \[at\] ida.liu.se](mailto:OpenModelica@ida.liu.se)
-<div id="_mcePaste" class="mcePaste" data-mce-bogus="1" style="position: absolute; left: 0px; top: 857px; width: 1px; height: 1px; overflow: hidden;">
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Rüdiger Franke, Chairman, ABB AG, Germany</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Oliver Lenord, Vice Chairman, Bosch, Germany</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Peter Fritzson, Director, Linköping University, Sweden</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Francesco Casella, Vice Director, Politecnico di Milano, Italy</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Niklas Worschech, Bosch Rexroth, Germany</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Killian Link, Siemens, Germany</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Daniel Bouskela, EDF, Paris, France</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;">Jan Brugård, Wolfram MathCore, Sweden USA</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Bernhard Bachmann, FH Bielefeld, Bielefeld, Germany</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Juha Kortelainen, VTT, Finland</span></p>
-<p class="x_MsoNormal" style="margin: 0cm 0cm 0.0001pt 22.5pt; font-size: 11pt; font-family: Calibri, sans-serif; color: #212121; text-indent: -18pt; line-height: 23.4667px;"><span style="font-size: 10pt; line-height: 21.3333px; font-family: Symbol; color: black;" lang="EN-GB">·<span style="font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span style="font-size: 9pt; line-height: 19.2px; font-family: Arial, sans-serif; color: black;" lang="EN-GB">Gerhard Schmitz, University of Hamburg-Harburg, Germany</span></p>
-</div>
