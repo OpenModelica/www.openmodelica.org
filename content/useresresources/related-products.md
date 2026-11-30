@@ -12,7 +12,7 @@ The purpose of this tool is to provide an intuitive workflow for the development
 Therefore, the considered valve models are provided as Modelica models and the simulation, which is executed in the background is based on OpenModelica technology.
 The picture shows the Control Edge Designer.
 
-![BR-CED](/images/BR-CED.JPG)
+![Bosch Rexroth Control Edge Designer](/images/BR-CED.JPG)
 
 Another application of OpenModelica at Bosch Rexroth is utilization within a testing framework for the development of Rexroth Hydraulic, Valve and Pump libraries.
 OpenModelica is used to verify the correct behavior of the model components.
@@ -24,7 +24,7 @@ Real-time and embedded use cases are important for Bosch Rexroth.
 In this context, especially the execution of Modelica and FMU based models on Rexroth controller hardware is an important area of research.
 The picture shows the OpenModelica based tool chain for controller code generation from FMI.
 
-![BR-CodeGenerationBasedOnFMI](/images/BR-CodeGenerationBasedOnFMI.PNG)
+![OpenModelica based tool chain for controller code generation from FMI](/images/BR-CodeGenerationBasedOnFMI.PNG)
 
 ## Molten-salt-powered once-through steam generator industrial usage of OpenModelica
 
@@ -35,7 +35,7 @@ Various dynamic models of the system with different level of detail were built u
 The models, that have about 300 states and 7000 equations, were initially developed with a commercial Modelica tool.
 Later on, OpenModelica was successfully used to export royalty-free FMUs of the model for use by other partners.
 
-![HP modelica](/images/HP_modelica.png)
+![Modelica model of the once-through steam generator with turbines and plant controller](/images/HP_modelica.png)
 
 ## [ABB OPTIMAX®](https://new.abb.com/power-generation/power-plant-optimization)
 
@@ -47,7 +47,7 @@ This enables renewables to provide grid services like power/frequency control, a
 ABB uses several compatible Modelica tools, including OpenModelica, depending on specific application needs.
 OpenModelica provides outstanding debugging features that help to save a lot of time during model development.
 
-![ABB](/images/ABB.png)
+![Power plants, renewable energy sources and the power grid that connects them](/images/ABB.png)
 
 ## Generation of code for real-time optimizing control almost one tenth of German power production
 
@@ -55,11 +55,9 @@ Since March 2015, OpenModelica is used as part of [ABB's OPTIMAX PowerFit](https
 Meanwhile this code controls within seconds about 5000 MW (approx. 7.5%) of the German power production.
 Of these, about 1500 MW are generated from more than 2500 small sun-, wind- and biogas power plants (a rapidly increasing number), which are controlled and coordinated to act like one bigger power plant in the energy system.
 
-[&nbsp;](https://www.wolfram.com/system-modeler/)
-
-## [MIKE by DHI, www.mikebydhi.com, WEST Water Quality](https://www.mikebydhi.com)
+## [MIKE by DHI, WEST Water Quality](https://www.mikebydhi.com)
 
 Modeling and simulation environment that includes a large part of the OpenModelica compiler using the OEM license.
 The picture shows a water treatment effluent and sludge simulation.
 
-![mikebydhi](/images/mikebydhi.png)
+![Water treatment effluent and sludge simulation in MIKE by DHI](/images/mikebydhi.png)
