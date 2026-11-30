@@ -302,10 +302,3 @@ Sara Falsini
 **Contact**
 
 Peter Fritzson, <peter.fritzson@liu.se>
-
-<div id="_mcePaste" class="mcePaste" data-mce-bogus="1" style="position: absolute; left: 0px; top: 1951px; width: 1px; height: 1px; overflow: hidden;">
-
-Modeling of\
-Sustainable Economic Systems
-
-</div>
