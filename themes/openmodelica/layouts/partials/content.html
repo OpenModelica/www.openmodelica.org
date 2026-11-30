@@ -1,9 +1,11 @@
 {{- partial "toc.html" . -}}
 <h1>{{ .Title }}</h1>
 {{- /* Only pages have their own dates; a section page like /research/ gets the
-    date of its newest page from Hugo. */
+    date of its newest page from Hugo. Sections can hide the dates of their
+    pages with the parameter hidePublishDate, e.g. the workshop programmes,
+    whose date is the date of the workshop. */
 -}}
-{{ if .IsPage }}
+{{ if and .IsPage (not .Params.hidePublishDate) }}
     {{ with .PublishDate }}
         <div class="publishDate">Published {{ .Format "2006-01-02" }}</div>
     {{ end }}
