@@ -5,11 +5,11 @@ aliases: ["/openmodelicaworld/tools"]
 
 ## OpenModelica Open Source Tools
 
-{{< figure src="/images/omstructure.png" alt="omstructure" caption="Arrows denote data and control flow" >}}
+{{< figure src="/images/omstructure.png" alt="Structure of OpenModelica" caption="Arrows denote data and control flow" >}}
 
 ### [Advanced Interactive OpenModelica Compiler (OMC)](/free-and-open-source-software/open-modelica-compiler-omc)
 
-{{< tool image="/images/ModelicaTools/OMShell.jpg" alt="omc structure" image-title="omc structure" link="/images/omstructure.png" >}}
+{{< tool image="/images/ModelicaTools/OMShell.jpg" alt="OMC" image-title="OMC structure" link="/images/omstructure.png" >}}
 
 * Compiles Modelica code to C for Simulation.
 * Provides an API to query the loaded Modelica code.
@@ -19,7 +19,7 @@ aliases: ["/openmodelicaworld/tools"]
 
 ### [Interactive OpenModelica Shell (OMShell)](/free-and-open-source-software/open-modelica-shell-omshell)
 
-{{< tool image="/images/ModelicaTools/OMS.jpg" alt="omshell" link="https://www.ida.liu.se/labs/pelab/modelica/OpenModelica/Screenshots/OMShell-screenshot.jpg" >}}
+{{< tool image="/images/ModelicaTools/OMS.jpg" alt="OMShell" link="https://www.ida.liu.se/labs/pelab/modelica/OpenModelica/Screenshots/OMShell-screenshot.jpg" >}}
 
 The purpose of OMShell is to provide an interactive environment for working with OMC.
 
@@ -27,7 +27,7 @@ The purpose of OMShell is to provide an interactive environment for working with
 
 ### [OpenModelica Notebook (OMNotebook)](/free-and-open-source-software/omnotebook)
 
-{{< tool image="/images/ModelicaTools/OMNotebook.jpg" alt="omnotebook" link="https://www.ida.liu.se/labs/pelab/modelica/OpenModelica/Screenshots/OMNotebook-screenshot.jpg" >}}
+{{< tool image="/images/ModelicaTools/OMNotebook.jpg" alt="OMNotebook" link="https://www.ida.liu.se/labs/pelab/modelica/OpenModelica/Screenshots/OMNotebook-screenshot.jpg" >}}
 
 * A literate programming notebook.
 * OMNotebook is a Mathematica style Notebook for Modelica.
@@ -37,7 +37,7 @@ The purpose of OMShell is to provide an interactive environment for working with
 
 ### <a title="Dr Control" href="/free-and-open-source-software/drcontrol" target="_blank">DrControl Under OMNotebook</a>
 
-{{< tool image="/images/ModelicaTools/DrControl.jpg" alt="Dr Control" link="/images/ModelicaTools/Dr%20Control%20Usage.jpg" title="Dr Control Usage Senario" >}}
+{{< tool image="/images/ModelicaTools/DrControl.jpg" alt="DrControl" link="/images/ModelicaTools/Dr%20Control%20Usage.jpg" title="DrControl Usage Scenario" >}}
 
 * DrControl is an interactive course material in control theory based on the electronic book OMNotebook.
 * DrControl can be an alternative or complement to the traditional teaching method with lecturing and reading textbooks in control theory.
@@ -68,7 +68,7 @@ The purpose of OMShell is to provide an interactive environment for working with
 
 ### OpenModelica Equation Model Debugger
 
-{{< tool image="/images/omdebugger.png" alt="" >}}
+{{< tool image="/images/omdebugger.png" alt="OpenModelica Equation Model Debugger" >}}
 
 * First ever model equations debugger for Modelica models
 * Mapping run-time errors to source model position
@@ -78,7 +78,7 @@ The purpose of OMShell is to provide an interactive environment for working with
 
 ### [OMOptim](/research/omoptim "OMOptim")
 
-{{< tool image="/images/ModelicaTools/OMOptim.jpg" alt="OMOptium" link="/images/ModelicaTools/OMOptiumInterface.jpg" title="OMOptim GUI" target="_blank" >}}
+{{< tool image="/images/ModelicaTools/OMOptim.jpg" alt="OMOptim" link="/images/ModelicaTools/OMOptiumInterface.jpg" title="OMOptim GUI" target="_blank" >}}
 
 * OMOptim facilitates optimization in engineering.
 * OMOptim extends the capabilities of OpenModelica towards design optimization.
@@ -98,7 +98,7 @@ The purpose of OMShell is to provide an interactive environment for working with
 
 ### [OpenModelica Python Interface (OMPython)](/free-and-open-source-software/ompython)
 
-{{< tool image="/images/ompython.jpg" alt="modelicaml" link="/images/ompython.jpg" target="_blank" >}}
+{{< tool image="/images/ompython.jpg" alt="OMPython" link="/images/ompython.jpg" target="_blank" >}}
 
 * OMPython is a subsystem of the OpenModelica platform, enabling users to experience the modeling and simulation capabilities of OpenModelica within the Python environment.
 * Click the thumbnail for a screenshot.

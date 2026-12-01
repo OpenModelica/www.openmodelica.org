@@ -28,7 +28,11 @@
                     <li class="item-242"><a href="/download/statistics">Statistics</a></li>
                 </ul>
             </li>
-            <li><a href="https://playground.openmodelica.org/demo/">Playground</a></li>
+            <li>
+                <a href="https://playground.openmodelica.org/demo/" target="_blank" rel="noopener"
+                    >Playground</a
+                >
+            </li>
             <li class="item-236 deeper parent">
                 <a href="#">Users</a>
                 <ul class="nav-child unstyled small">
@@ -90,18 +94,6 @@
             <li class="item-151 deeper parent">
                 <a href="#">Events</a>
                 <ul class="nav-child unstyled small">
-                    <li class="item-229 deeper parent">
-                        <a href="https://modprodblog.wordpress.com/">MODPROD Workshop</a>
-                        <ul class="nav-child unstyled small">
-                            {{ range where .Site.RegularPages ".CurrentSection.RelPermalink" "=" "/events/modprod/" }}
-                                <li>
-                                    <a href="{{ .Params.external_url | default .RelPermalink }}"
-                                        >{{ .Title }}</a
-                                    >
-                                </li>
-                            {{ end }}
-                        </ul>
-                    </li>
                     <li>
                         <a href="#">OpenModelica Workshop</a>
                         <ul class="nav-child unstyled small">
@@ -114,10 +106,10 @@
                             {{ end }}
                         </ul>
                     </li>
+                    <li class="item-229"><a href="/events/modprod/">MODPROD Workshop</a></li>
                     <li class="item-220 deeper parent">
                         <a href="/events/othermeetings">Other Events</a>
                     </li>
-                    <li class="item-183"><a href="/events/contact">Contact</a></li>
                     <li><a href="/events/travel-information">Travel Information</a></li>
                 </ul>
             </li>

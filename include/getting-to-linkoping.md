@@ -12,7 +12,7 @@ Linköping University is located about 3 kilometers from the city center.
   Taxi to Linköping city center takes about 10 minutes.
 * [Norrköping Airport](https://norrkopingairport.se/)
   \
-  Daily flights from München, operated by BMI/Star Alliance.
+  Mostly charter flights.
   \
   Regular buses to Norrköping city.
   Continue to Linköping by bus or train.
@@ -41,7 +41,7 @@ There are also [several companies](https://www.bussbiljetter.nu/bussbolag/) oper
 
 ### Local Bus and Train
 
-Bus 12 takes you from the railway station (”Resecentrum”) via city center (”Stora Torget”) to the university campus (”Universitetet Golfbanan”).
+Buses 4, 12 and 20 take you from the railway station (”Resecentrum”) to the university campus (Campus Valla).
 
 Please observe that a special prepaid card is necessary when using regular bus connections.
 The card can be purchased at ”Pressbyrån” and at the office of [Östgötatrafiken](https://www.ostgotatrafiken.se/) at the railway station.
