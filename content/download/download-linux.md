@@ -18,6 +18,7 @@ Nightly Build
 : * built daily with the latest additions to the code base that pass the standard regression tests ([commit history](https://github.com/OpenModelica/OpenModelica/commits/{{< param "current_branch.nightly" >}}))
   * intended to make the latest developments and enhancements available for testers and developers, not for productive usage
   * features that are not subject to regression testing may get broken between one nightly build and the next
+  * built with the new Rust version of the OpenModelica compiler, which is not yet used in the official releases
   * current nightly builds **<span id="omc-version-nightly">{{< param "current_version.nightly" >}}</span>**
 
 ## Debian / Ubuntu Packages
@@ -48,33 +49,66 @@ function escapeHtml(unsafe)
          .replace(/\\/g, "&bsol;")
          .replace(/'/g, "&#039;");
 }
+// The Rust builds (openmodelica-nightly and the release series in
+// omLinuxAPIData.universal) are in the APT suite "universal" and in
+// rpm/universal, for every distribution; arm64 has only the command-line tools.
+var universalArchs = ["amd64", "arm64"];
+var universalPackages = function() {
+  return omLinuxAPIData.universal || ["openmodelica-nightly"];
+};
+var universalInstall = function(pkg, arch) {
+  return arch == "amd64" ? pkg + "-gui" : pkg;
+};
+var nonEmpty = function(lists) {
+  return Object.keys(lists).filter(key => Object.values(lists[key]).flat().length > 0);
+};
+var selectedDebArchValue = function() {
+  var value = document.getElementById("deb-arch-select").value;
+  return value.startsWith("$") ? "amd64" : value;
+};
+var selectedDebUniversal = function() {
+  var branch = document.getElementById("deb-branch-select").value;
+  return branch == "nightly" ? "openmodelica-nightly" : (universalPackages().includes(branch) ? branch : null);
+};
+var addDebUniversalBranches = function() {
+  var nightly = document.querySelector('#deb-branch-select option[value="nightly"]');
+  universalPackages().filter(p => p != "openmodelica-nightly").forEach(function (p) {
+    nightly.insertAdjacentHTML("beforebegin", '<option value="'+p+'">'+p.replace(/^openmodelica-/, "")+'</option>');
+  });
+};
 var selectedDebArch = function() {
   var archSelect = document.getElementById("deb-arch-select");
   document.getElementById("deb-arch").innerHTML = archSelect.value;
   var codenameSelect = ['<option value="$('+escapeHtml('cat /etc/os-release | grep "\\(UBUNTU\\\\|DEBIAN\\\\|VERSION\\)_CODENAME" | sort | cut -d= -f 2 | head -1')+')" selected>(auto)</option>'];
-  var value = archSelect.value;
-  if (value.startsWith("$")) {
-    value = "amd64";
-  }
+  var value = selectedDebArchValue();
   codenameSelect = codenameSelect.concat(omLinuxAPIData.deb[value].map(key => '<option value="'+key+'">'+key+'</option>'));
   document.getElementById("deb-codename-select").innerHTML=codenameSelect.join("\n");
+  var universalArch = universalArchs.includes(value);
+  document.querySelectorAll('#deb-branch-select option').forEach(function (o) {
+    if (o.value == "nightly" || universalPackages().includes(o.value)) {
+      o.disabled = !universalArch;
+    }
+  });
+  if (!universalArch && selectedDebUniversal()) {
+    document.getElementById("deb-branch-select").value = "stable";
+  }
   selectedDebCodename();
 };
 var selectedRpmArch = function() {
   var archSelect = document.getElementById("rpm-arch-select");
   var codenameSelect = [];
   var value = archSelect.value;
-  codenameSelect = codenameSelect.concat(Object.keys(omLinuxAPIData.rpm[value]).reverse().map(key => '<option value="'+key+'">'+key+'</option>'));
+  codenameSelect = codenameSelect.concat(nonEmpty(omLinuxAPIData.rpm[value]).reverse().map(key => '<option value="'+key+'">'+key+'</option>'));
   document.getElementById("rpm-codename-select").innerHTML=codenameSelect.join("\n");
   selectedRpmCodename();
 };
 var detectedArch = function(debArch) {
   var debArchSelect = ['<option value="$(dpkg --print-architecture)">(auto)</option>'];
-  debArchSelect = debArchSelect.concat(Object.keys(omLinuxAPIData.deb).map(function (key) {
+  debArchSelect = debArchSelect.concat(nonEmpty(omLinuxAPIData.deb).map(function (key) {
     return '<option value="'+key+(key==debArch ? '" selected' : '"')+'>'+key+'</option>'
   }));
   var rpmArchSelect = [];
-  rpmArchSelect = rpmArchSelect.concat(Object.keys(omLinuxAPIData.rpm).map(function (key) {
+  rpmArchSelect = rpmArchSelect.concat(nonEmpty(omLinuxAPIData.rpm).map(function (key) {
     return '<option value="'+key+(key==debArch ? '" selected' : '"')+'>'+key+'</option>'
   }));
   document.getElementById("deb-arch-select").innerHTML=debArchSelect.join("\n");
@@ -84,17 +118,27 @@ var detectedArch = function(debArch) {
 }
 var selectedDebCodename = function() {
   var codenameSelect = document.getElementById("deb-codename-select");
-  document.getElementById("deb-codename").innerHTML=codenameSelect.value;
+  var pkg = selectedDebUniversal();
+  codenameSelect.disabled = pkg != null;
+  document.querySelectorAll('#deb-arch-select option').forEach(function (o) {
+    o.disabled = pkg != null && !o.value.startsWith("$") && !universalArchs.includes(o.value);
+  });
+  document.getElementById("deb-codename").innerHTML=pkg ? "universal" : codenameSelect.value;
+  document.getElementById("deb-branch").innerHTML=pkg ? "main" : document.getElementById("deb-branch-select").value;
+  document.getElementById("deb-install").innerHTML=pkg ? universalInstall(pkg, selectedDebArchValue()) : "openmodelica";
+  document.getElementById("deb-install-cli").innerHTML=pkg ? pkg : "--no-install-recommends omc";
+  document.getElementById("deb-c-only").style.display=pkg ? "none" : "";
 };
 var selectedRpmCodename = function() {
   var codeNameValue=document.getElementById("rpm-codename-select").value;
   var addRepoCommand=(codeNameValue.startsWith("fc") && parseInt(codeNameValue.substring(2)) >= 41 ? "addrepo --from-repofile=" : "--add-repo ");
-  document.getElementById("rpm-os").innerHTML=codeNameValue;
   document.getElementById("rpm-os-add-repo-command").innerHTML=addRepoCommand;
   var codenameSelect = [];
   var archValue = document.getElementById("rpm-arch-select").value;
   var collator = new Intl.Collator(undefined, {numeric: true, sensitivity: 'base'});
-  var branches = omLinuxAPIData.rpm[archValue][codeNameValue].sort(collator.compare).reverse();
+  var list = omLinuxAPIData.rpm[archValue][codeNameValue];
+  var universal = universalPackages();
+  var branches = list.filter(b => !universal.includes(b)).sort(collator.compare).reverse().concat(universal.filter(b => list.includes(b)));
   codenameSelect = codenameSelect.concat(branches.map(key => '<option value="'+key+'">'+key+'</option>'));
   var specifics = document.getElementById(codeNameValue+"-specifics");
   document.getElementById("el-specifics-container").innerHTML=specifics ? specifics.innerHTML : "";
@@ -102,12 +146,14 @@ var selectedRpmCodename = function() {
   selectedRpmBranch();
 };
 var selectedBranch = function() {
-  var branchSelect = document.getElementById("deb-branch-select");
-  document.getElementById("deb-branch").innerHTML=branchSelect.value;
+  selectedDebCodename();
 }
 var selectedRpmBranch = function() {
-  var branchSelect = document.getElementById("rpm-branch-select");
-  document.getElementById("rpm-branch").innerHTML=branchSelect.value;
+  var branch = document.getElementById("rpm-branch-select").value;
+  var universal = universalPackages().includes(branch);
+  document.getElementById("rpm-os").innerHTML=universal ? "universal" : document.getElementById("rpm-codename-select").value;
+  document.getElementById("rpm-repo-file").innerHTML=universal ? "openmodelica-universal.repo" : "omc.repo";
+  document.getElementById("rpm-branch").innerHTML=universal ? universalInstall(branch, document.getElementById("rpm-arch-select").value) : branch;
 }
 getJSON('/api/linux.json', function(err, data) {
   omLinuxAPIData = data;
@@ -116,6 +162,7 @@ getJSON('/api/linux.json', function(err, data) {
     debOSNames = "Failed to load list of OSes: " + err;
   } else {
     debOSNames = omLinuxAPIData["deb"]["amd64"].join(", ");
+    addDebUniversalBranches();
     try {
       var arch = navigator.userAgentData.getHighEntropyValues([ "architecture", "bitness" ]);
       arch.then(function (arch) {
@@ -193,21 +240,23 @@ Release branch <select id="deb-branch-select" onChange="selectedBranch()">
 
 Then update and install OpenModelica:
 
-```bash
-sudo apt update
-sudo apt install openmodelica
-```
+<div class="highlight"><pre tabindex="0" class="chroma">
+<code>sudo apt update
+sudo apt install <span id="deb-install">openmodelica</span></code>
+</pre></div>
 
 For a smaller installation without graphical clients:
 
-```bash
-sudo apt install --no-install-recommends omc
-```
+<div class="highlight"><pre tabindex="0" class="chroma">
+<code>sudo apt install <span id="deb-install-cli">--no-install-recommends omc</span></code>
+</pre></div>
 
 ### Modelica libraries
 
 There is a package manager for Modelica libraries built into the scripting interface and the OMEdit graphical user interface.
 See the [documentation](/doc/OpenModelicaUsersGuide/latest/packagemanager.html) for details.
+
+<div id="deb-c-only">
 
 #### Offline Installation
 
@@ -228,6 +277,8 @@ To install the C++ runtime run this command:
 ```bash
 sudo apt install libomccpp
 ```
+
+</div>
 
 ### Older Releases
 
@@ -296,7 +347,7 @@ dnf config-manager --set-enabled crb
 <div id="el-specifics-container"></div>
 
 <div class="highlight"><pre tabindex="0" class="chroma">
-<code>dnf config-manager <span id="rpm-os-add-repo-command">ENTER-RPM-ADD-REPO-COMMAND-HERE</span>https://build.openmodelica.org/rpm/<span id="rpm-os">ENTER-RPM-OS-VERSION-HERE</span>/omc.repo</code>
+<code>dnf config-manager <span id="rpm-os-add-repo-command">ENTER-RPM-ADD-REPO-COMMAND-HERE</span>https://build.openmodelica.org/rpm/<span id="rpm-os">ENTER-RPM-OS-VERSION-HERE</span>/<span id="rpm-repo-file">omc.repo</span></code>
 </pre></div>
 
 Once the repository has been enabled in the OS, install OpenModelica:
@@ -316,6 +367,25 @@ You can also use commands like `omc-{{< param current_version.release >}}` or `/
 
 To install libraries, see [above](#modelica-libraries).
 
+## Tarballs
+
+The Rust builds are also available as tarballs that you extract into any directory and run from there, without installation.
+They run on the distributions with glibc 2.35 or newer, such as Ubuntu 22.04 or newer and current Fedora releases.
+
+CPU architecture <select id="tarball-arch"><option value="x86_64">x86-64</option><option value="aarch64">ARM64</option></select>
+Version <select id="tarball-version"><option value="latest">nightly</option></select> <span id="tarball-version-number"></span>: <span id="tarball-links">all tools ([.tar.gz](https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-latest-x86_64-linux.tar.gz)), command-line only ([.tar.gz](https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-CLI-latest-x86_64-linux.tar.gz))</span>
+
+To simulate a model, install clang and make; to export an FMU, also install cmake.
+
+<div class="highlight"><pre tabindex="0" class="chroma">
+<code>mkdir -p ~/openmodelica
+curl -fsSL <span class="om-builds-url">https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-latest-x86_64-linux.tar.gz</span> | \
+  tar -xz -C ~/openmodelica
+<span id="tarball-run">~/openmodelica/bin/OMEdit</span></code>
+</pre></div>
+
 ## Source Code
 
-If you can't use deb packages at all, we recommended installing OpenModelica from [source code](/developersresources/sourcecode).
+If there are no packages for your distribution and the tarballs do not run on it, build OpenModelica from [source code](/developersresources/sourcecode).
+
+<script src="/js/rust-builds.js"></script>
