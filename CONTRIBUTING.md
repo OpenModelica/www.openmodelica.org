@@ -4,6 +4,31 @@ The website is built with [Hugo](https://gohugo.io/) from the Markdown files in 
 The theme in `themes/openmodelica/` sets the look of all pages.
 See the [README](README.md) for how to preview the website and create a new page.
 
+## Pull requests
+
+Every change to `main` goes through a pull request.
+Jenkins builds the pull request and must report `continuous-integration/jenkins/pr-merge` as successful before it can be merged.
+The merge goes live on openmodelica.org.
+
+Open the pull request from a branch of `OpenModelica/www.openmodelica.org`, not from a fork:
+
+```sh
+git clone git@github.com:OpenModelica/www.openmodelica.org.git
+cd www.openmodelica.org
+git switch -c my-change
+# edit, commit
+git push --set-upstream origin my-change
+gh pr create
+```
+
+Jenkins does not build pull requests from forks, because a pull request build runs code from the pull request on the server that hosts the website.
+A pull request from a fork therefore never gets the required status and cannot be merged.
+
+Pushing a branch needs write access to the repository.
+Only OpenModelica developers have it, through the team `web-developers`.
+If you are not one of them, open an issue that describes the change, or open a pull request from your fork.
+A developer then pushes your commits to a branch of this repository and opens a new pull request.
+
 ## Writing pages
 
 ### One sentence per line
