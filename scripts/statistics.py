@@ -30,6 +30,7 @@ import urllib.request
 SECTIONS = {
     "exe": ".exe downloads",
     "deb": ".deb downloads",
+    "dmg": ".dmg downloads",
     "playground": "Playground hits",
 }
 MAX_SECTIONS = 20
