@@ -5,6 +5,7 @@
             <th>Month</th>
             <th>Windows</th>
             <th>Linux</th>
+            <th>macOS</th>
             <th>Playground</th>
         </tr>
     </thead>
@@ -60,7 +61,7 @@
                     var row = body.insertRow();
                     row.insertCell().textContent =
                         m.month + (m.month === current ? " (so far)" : "");
-                    ["exe", "deb", "playground"].forEach(function (key) {
+                    ["exe", "deb", "dmg", "playground"].forEach(function (key) {
                         row.insertCell().textContent = number(m[key]);
                     });
                 });
