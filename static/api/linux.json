@@ -32,8 +32,7 @@
         "amd64": {
             "el10": [
                 "openmodelica-1.28",
-                "o",
-                "o",
+                "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "el8": [
@@ -44,43 +43,37 @@
             ],
             "fc44": [
                 "openmodelica-1.28",
-                "o",
-                "o",
+                "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc45": [
                 "openmodelica-1.28",
-                "o",
-                "o",
+                "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ]
         },
         "arm64": {
             "el10": [
-                "o",
-                "o",
+                "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc44": [
-                "o",
-                "o",
+                "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc45": [
-                "o",
-                "o",
+                "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ]
         }
     },
     "universal": [
-        "o",
-        "o",
+        "openmodelica-rust-1.28",
         "openmodelica-nightly"
     ],
     "rust": {
         "latest": "2.0.0~dev-26-g60260e79bc",
-        "o": "p"
+        "rust-1.28": "1.28.0~dev-2226-g4870f778ea"
     },
     "eol": {
         "bookworm": "2028-06-30",
