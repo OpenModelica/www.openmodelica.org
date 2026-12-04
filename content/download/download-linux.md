@@ -51,13 +51,14 @@ function escapeHtml(unsafe)
 }
 // The Rust builds (openmodelica-nightly and the release series in
 // omLinuxAPIData.universal) are in the APT suite "universal" and in
-// rpm/universal, for every distribution; arm64 has only the command-line tools.
+// rpm/universal, for every distribution; arm64 and the distributions in
+// omLinuxAPIData.cli have only the command-line tools.
 var universalArchs = ["amd64", "arm64"];
 var universalPackages = function() {
   return omLinuxAPIData.universal || ["openmodelica-nightly"];
 };
-var universalInstall = function(pkg, arch) {
-  return arch == "amd64" ? pkg + "-gui" : pkg;
+var universalInstall = function(pkg, arch, os) {
+  return arch == "amd64" && !(omLinuxAPIData.cli || []).includes(os) ? pkg + "-gui" : pkg;
 };
 var nonEmpty = function(lists) {
   return Object.keys(lists).filter(key => Object.values(lists[key]).flat().length > 0);
@@ -153,7 +154,7 @@ var selectedRpmBranch = function() {
   var universal = universalPackages().includes(branch);
   document.getElementById("rpm-os").innerHTML=universal ? "universal" : document.getElementById("rpm-codename-select").value;
   document.getElementById("rpm-repo-file").innerHTML=universal ? "openmodelica-universal.repo" : "omc.repo";
-  document.getElementById("rpm-branch").innerHTML=universal ? universalInstall(branch, document.getElementById("rpm-arch-select").value) : branch;
+  document.getElementById("rpm-branch").innerHTML=universal ? universalInstall(branch, document.getElementById("rpm-arch-select").value, document.getElementById("rpm-codename-select").value) : branch;
 }
 getJSON('/api/linux.json', function(err, data) {
   omLinuxAPIData = data;
@@ -370,7 +371,8 @@ To install libraries, see [above](#modelica-libraries).
 ## Tarballs
 
 The Rust builds are also available as tarballs that you extract into any directory and run from there, without installation.
-They run on the distributions with glibc 2.35 or newer, such as Ubuntu 22.04 or newer and current Fedora releases.
+On x86-64, the command-line tools run on the distributions with glibc 2.28 or newer, such as RHEL and AlmaLinux 8, and all tools with glibc 2.34 or newer, such as RHEL and AlmaLinux 9 and Ubuntu 22.04.
+On ARM64, the tarballs need glibc 2.35 or newer, such as Ubuntu 22.04.
 
 CPU architecture <select id="tarball-arch"><option value="x86_64">x86-64</option><option value="aarch64">ARM64</option></select>
 Version <select id="tarball-version"><option value="latest">nightly</option></select> <span id="tarball-version-number"></span>: <span id="tarball-links">all tools ([.tar.gz](https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-latest-x86_64-linux.tar.gz)), command-line only ([.tar.gz](https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-CLI-latest-x86_64-linux.tar.gz))</span>
