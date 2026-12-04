@@ -13,7 +13,7 @@ Here you can find some useful documents and tutorials to move your first steps i
 - Step-by-step interactive [spokentutorial](https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&search_language=English) of using OpenModelica
 - Interactive [OMWebbook](http://omwebbook.openmodelica.org/) with examples of Modelica textual modelling
 
-OpenModelica users guide, this document contains a complete guide on OpenModelica usage form the user point of view, OMEdit connection editor, MDT Eclipse Plugin, Dynamic Optimization, OMOptim, OMSens for sensitivity analysis and optimization, OMNotebook, Equation and algorithmic code Modelica debugger, Modelica, Python and Matlab scripting including description of the full API.
+OpenModelica users guide, this document contains a complete guide on OpenModelica usage form the user point of view, OMEdit connection editor, MDT Eclipse Plugin, Dynamic Optimization, OMSens for sensitivity analysis and optimization, OMNotebook, Equation and algorithmic code Modelica debugger, Modelica, Python and Matlab scripting including description of the full API.
 
 - [Developing Modelica compliant libraries: a short guide](https://trac.openmodelica.org/OpenModelica/wiki/WritingCompliantLibraries) (wiki)
 
