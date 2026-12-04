@@ -2,7 +2,7 @@
     "version": {
         "release": "1.27.2",
         "stable": "1.28.0~dev-2226-g4870f77",
-        "nightly": "2.0.0~dev-26-g60260e79bc"
+        "nightly": "2.0.0~dev-30-g8286f3deb5"
     },
     "deb": {
         "amd64": [
@@ -72,7 +72,7 @@
         "openmodelica-nightly"
     ],
     "rust": {
-        "latest": "2.0.0~dev-26-g60260e79bc",
+        "latest": "2.0.0~dev-30-g8286f3deb5",
         "rust-1.28": "1.28.0~dev-2226-g4870f778ea"
     },
     "eol": {
