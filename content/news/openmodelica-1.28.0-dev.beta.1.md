@@ -1,6 +1,6 @@
 ---
-title: "Openmodelica v1.28.1-dev.beta.1 released!"
-date: "2026-09-08T00:00:00+01:00"
+title: "Openmodelica v1.28.0-dev.beta.1 released!"
+date: "2026-12-04T00:00:00+01:00"
 conference_end_date: null
 rss_ignore: false
 tags: ["news"]
