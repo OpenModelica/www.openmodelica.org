@@ -6,9 +6,7 @@
 //     links to the files of the build; prerelease is the newest build that is
 //     not the nightly.
 //   <span class="om-builds-version" data-dir="...">: its version.
-//   #tarball-arch, #tarball-version: the Linux tarballs; the version goes into
-//     #tarball-version-number, the links into #tarball-links, the URL into
-//     .om-builds-url, the command into #tarball-run.
+// The Windows and Linux zips are for openmodelicaup, which the pages describe.
 (function () {
   var base = "https://build.openmodelica.org/omc/builds/";
 
@@ -35,8 +33,6 @@
         link(w, "OpenModelica-" + dir + "-x86_64-windows.exe", "exe") +
         ", " +
         link(w, "OpenModelica-" + dir + "-x86_64-windows.msi", "msi") +
-        "), command-line only (" +
-        link(w, "OpenModelica-CLI-" + dir + "-x86_64-windows.zip", "zip") +
         ")"
       );
     }
@@ -49,60 +45,6 @@
       ")"
     );
   }
-  function detectArch() {
-    var fallback = /aarch64|arm64/i.test(navigator.platform || "") ? "aarch64" : "x86_64";
-    if (!navigator.userAgentData || !navigator.userAgentData.getHighEntropyValues) {
-      return Promise.resolve(fallback);
-    }
-    return navigator.userAgentData
-      .getHighEntropyValues(["architecture"])
-      .then((a) => (a.architecture == "arm" ? "aarch64" : a.architecture == "x86" ? "x86_64" : fallback))
-      .catch(() => fallback);
-  }
-  function tarballs(rust) {
-    var archSelect = document.getElementById("tarball-arch");
-    var versionSelect = document.getElementById("tarball-version");
-    if (!archSelect || !versionSelect) {
-      return;
-    }
-    var dirs = Object.keys(rust).sort((a, b) => (a == "latest" ? -1 : b == "latest" ? 1 : seriesKey(b) - seriesKey(a)));
-    if (!dirs.length) {
-      return;
-    }
-    var series = dirs.length > 2;
-    versionSelect.innerHTML = dirs
-      .map(function (d) {
-        var label = d == "latest" ? "nightly" : "pre-release" + (series ? " " + d.replace(/^rust-/, "") : "");
-        return '<option value="' + d + '">' + label + "</option>";
-      })
-      .join("");
-    var update = function () {
-      var dir = versionSelect.value;
-      var arch = archSelect.value;
-      document.getElementById("tarball-version-number").innerHTML = "<strong>" + rust[dir] + "</strong>";
-      var path = "linux/" + dir;
-      var all = "OpenModelica-" + dir + "-x86_64-linux.tar.gz";
-      var cli = "OpenModelica-CLI-" + dir + "-" + arch + "-linux.tar.gz";
-      document.getElementById("tarball-links").innerHTML =
-        (arch == "x86_64" ? "all tools (" + link(path, all, "tar.gz") + "), " : "") +
-        "command-line only (" +
-        link(path, cli, "tar.gz") +
-        ")";
-      document.querySelectorAll(".om-builds-url").forEach(function (e) {
-        e.textContent = base + path + "/" + (arch == "x86_64" ? all : cli);
-      });
-      document.getElementById("tarball-run").textContent =
-        arch == "x86_64" ? "~/openmodelica/bin/OMEdit" : "~/openmodelica/bin/omc --version";
-    };
-    archSelect.onchange = update;
-    versionSelect.onchange = update;
-    update();
-    detectArch().then(function (arch) {
-      archSelect.value = arch;
-      update();
-    });
-  }
-
   fetch("/api/linux.json")
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(function (data) {
@@ -119,7 +61,6 @@
           e.textContent = rust[dir];
         }
       });
-      tarballs(rust);
     })
     .catch((e) => console.log("No Rust builds: " + e));
 })();

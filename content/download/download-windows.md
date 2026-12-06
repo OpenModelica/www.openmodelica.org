@@ -20,6 +20,19 @@ Nightly Build
   * built with the new Rust version of the OpenModelica compiler, which is not yet used in the official releases
   * current nightly builds **<span class="om-builds-version" data-dir="latest">{{< param "current_version.nightly" >}}</span>**: <span class="om-builds" data-platform="windows" data-dir="latest">[download](https://build.openmodelica.org/omc/builds/windows/latest/)</span>
 
+[openmodelicaup](https://github.com/OpenModelica/openmodelicaup) installs the nightly build, the pre-release and the releases from 1.14 on without the installer and without administrator rights, and keeps them up to date: an update downloads only the files that changed.
+In PowerShell, install openmodelicaup:
+
+```powershell
+irm https://github.com/OpenModelica/openmodelicaup/releases/latest/download/install.ps1 | iex
+```
+
+It installs in `%LOCALAPPDATA%\Programs\OpenModelica\bin` and prints the commands that add this directory to `PATH`.
+Run them, then install the nightly build with `openmodelicaup update latest`, or only its command-line tools with `openmodelicaup update latest --cli`.
+`omc-latest` and `OMEdit-latest` start the nightly build, and `omc` and `OMEdit` the newest release that you installed, else the newest build.
+`openmodelicaup channels` lists the builds that you can install, and `openmodelicaup update` gets the newest build of the version that `omc` starts.
+To update openmodelicaup itself, run `openmodelicaup self update`.
+
 Release notes for all releases are available on [GitHub](https://github.com/OpenModelica/OpenModelica/releases/).
 An overview of the plan for future releases is available in the [roadmap]({{< param "roadmap" >}}).
 
