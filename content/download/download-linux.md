@@ -368,26 +368,42 @@ You can also use commands like `omc-{{< param current_version.release >}}` or `/
 
 To install libraries, see [above](#modelica-libraries).
 
-## Tarballs
+## openmodelicaup
 
-The Rust builds are also available as tarballs that you extract into any directory and run from there, without installation.
-On x86-64, the command-line tools run on the distributions with glibc 2.28 or newer, such as RHEL and AlmaLinux 8, and all tools with glibc 2.34 or newer, such as RHEL and AlmaLinux 9 and Ubuntu 22.04.
-On ARM64, the tarballs need glibc 2.35 or newer, such as Ubuntu 22.04.
+[openmodelicaup](https://github.com/OpenModelica/openmodelicaup) installs the Rust builds in your home directory, without root and without packages, and keeps them up to date: an update downloads only the files that changed.
+It installs the nightly build, the pre-release, and the releases from 1.14 on as command-line tools.
+Before it installs a build, it checks that the glibc and libstdc++ of your distribution are new enough, and it takes the command-line tools when only they can run.
 
-CPU architecture <select id="tarball-arch"><option value="x86_64">x86-64</option><option value="aarch64">ARM64</option></select>
-Version <select id="tarball-version"><option value="latest">nightly</option></select> <span id="tarball-version-number"></span>: <span id="tarball-links">all tools ([.tar.gz](https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-latest-x86_64-linux.tar.gz)), command-line only ([.tar.gz](https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-CLI-latest-x86_64-linux.tar.gz))</span>
+| Build | Needs | For example |
+| --- | --- | --- |
+| nightly and pre-release, command-line tools (x86-64) | glibc 2.28 | RHEL and AlmaLinux 8 |
+| nightly and pre-release, all tools (x86-64) | glibc 2.34 | RHEL and AlmaLinux 9, Ubuntu 22.04 |
+| nightly and pre-release, command-line tools (ARM64) | glibc 2.35 | Ubuntu 22.04 |
+| releases 1.14 to 1.20 | glibc 2.27 | Ubuntu 18.04 |
+| releases 1.21 to 1.24 | glibc 2.29 | Ubuntu 20.04 |
+| releases 1.25 to 1.27 | glibc 2.34 and the libstdc++ of GCC 12 | Ubuntu 22.04 |
 
+The GUI clients also need the X11 and OpenGL libraries of your distribution.
+
+To install openmodelicaup and the nightly build:
+
+```bash
+curl -fsSL https://github.com/OpenModelica/openmodelicaup/releases/latest/download/install.sh | sh -s -- update latest
+```
+
+The programs are in `~/.local/share/OpenModelica/bin`, and openmodelicaup prints the commands that add this directory to `PATH`.
+`omc-latest` and `OMEdit-latest` start the nightly build, and `omc` and `OMEdit` the newest release that you installed, else the newest build.
+
+```bash
+openmodelicaup update            # the newest build of the version that omc starts
+openmodelicaup channels          # the builds that you can install
+openmodelicaup update 1.27       # the newest 1.27 release
+openmodelicaup default latest    # omc and OMEdit start the nightly build
+```
+
+To update openmodelicaup itself, run `openmodelicaup self update`.
 To simulate a model, install clang and make; to export an FMU, also install cmake.
-
-<div class="highlight"><pre tabindex="0" class="chroma">
-<code>mkdir -p ~/openmodelica
-curl -fsSL <span class="om-builds-url">https://build.openmodelica.org/omc/builds/linux/latest/OpenModelica-latest-x86_64-linux.tar.gz</span> | \
-  tar -xz -C ~/openmodelica
-<span id="tarball-run">~/openmodelica/bin/OMEdit</span></code>
-</pre></div>
 
 ## Source Code
 
-If there are no packages for your distribution and the tarballs do not run on it, build OpenModelica from [source code](/developersresources/sourcecode).
-
-<script src="/js/rust-builds.js"></script>
+If there are no packages for your distribution and the builds of openmodelicaup do not run on it, build OpenModelica from [source code](/developersresources/sourcecode).
