@@ -1,0 +1,11 @@
+{{- /* An image with a "<name>_dark<ext>" file next to it shows that file when
+    the browser prefers a dark color scheme. */
+-}}
+{{- $dark := partial "dark-variant.html" .Destination -}}
+{{- $attrs := printf `src="%s" alt="%s"` (htmlEscape .Destination) (htmlEscape .PlainText) -}}
+{{- with .Title }}{{ $attrs = printf `%s title="%s"` $attrs (htmlEscape .) }}{{ end -}}
+{{- if $dark -}}
+    {{- printf `<picture><source media="(prefers-color-scheme: dark)" srcset="%s" /><img %s /></picture>` (htmlEscape $dark) $attrs | safeHTML -}}
+{{- else -}}
+    {{- printf "<img %s>" $attrs | safeHTML -}}
+{{- end -}}
