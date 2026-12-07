@@ -757,7 +757,7 @@ dd {
     margin: 0.5em 0 0.5em 0;
 }
 
-th.headerSort {
+table th.headerSort {
     background-image: url(/images/sort_both.svg);
     cursor: pointer;
     background-repeat: no-repeat;
