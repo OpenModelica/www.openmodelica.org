@@ -3,9 +3,11 @@
   "description": "Formatting tools for the Hugo templates and stylesheets",
   "scripts": {
     "format": "prettier --write .",
-    "check-format": "prettier --check ."
+    "check-format": "prettier --check .",
+    "diagrams": "sh scripts/diagrams.sh"
   },
   "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
     "prettier": "3.3.3",
     "prettier-plugin-go-template": "0.0.15"
   }

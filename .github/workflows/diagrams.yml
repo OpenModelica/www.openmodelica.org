@@ -1,0 +1,32 @@
+name: Check diagrams
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  mermaid:
+    runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install puppeteer browsers install chrome-headless-shell
+      - run: npm run diagrams
+      - name: Check that the SVGs match their Mermaid sources
+        run: |
+          git status --porcelain -- static/images
+          git diff --stat -- static/images
+          test -z "$(git status --porcelain -- static/images)"
+      - name: Upload the rendered SVGs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagrams
+          path: static/images/*.svg

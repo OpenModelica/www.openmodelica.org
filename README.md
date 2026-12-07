@@ -67,6 +67,25 @@ python3 scripts/bibliography.py                 # or --bib path/to/openmodelica.
 hugo serve
 ```
 
+## Diagrams
+
+Diagrams such as `static/images/omstructure.svg` are drawn with [Mermaid](https://mermaid.js.org/).
+Edit the source `static/images/<name>.mmd` (and the options in `<name>.mermaid.json`), then render
+all diagrams and commit the SVG together with its source:
+
+```bash
+npm install
+npm run diagrams
+```
+
+A GitHub workflow renders the diagrams of every pull request and fails if a committed SVG differs.
+Its artifact `diagrams` holds the rendered SVGs. Put a diagram into a page with the `svg-figure`
+shortcode, so that its text can be selected and its links work:
+
+```markdown
+{{< svg-figure src="/images/omstructure.svg" class="wide" caption="..." >}}
+```
+
 ## Formatting
 
 The Hugo templates (`layouts/`, `themes/openmodelica/layouts/`) and the theme stylesheets are formatted with
