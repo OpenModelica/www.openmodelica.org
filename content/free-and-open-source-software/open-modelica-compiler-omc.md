@@ -1,8 +1,9 @@
 ---
 title: "Advanced Interactive OpenModelica Compiler (OMC)"
 ---
-<p><a href="/images/omstructure.png" target="_blank"><img title="omcstructure" src="/images/omstructure.png" alt="omcstructure" width="400" height="200" align="right" border="0" /></a></p>
 <p>OMC is a Modelica compiler, translating Modelica to C code, with a symbol table containing definitions of classes, functions, and variables. Such definitions can be predefined, user-defined, or obtained from libraries. The compiler also includes a Modelica interpreter for interactive usage and constant expression evaluation. The subsystem also includes facilities for building simulation executables linked with selected numerical ODE or DAE solvers.</p>
+
+{{< svg-figure src="/images/omstructure.svg" class="wide" caption="Arrows denote data and control flow" >}}
 <p>&nbsp;</p>
 <h2>Documentation</h2>
 <h2>Downloads</h2>
