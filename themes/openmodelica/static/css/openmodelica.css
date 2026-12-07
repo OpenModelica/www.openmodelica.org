@@ -386,6 +386,12 @@ figure {
 figure img {
     vertical-align: top;
 }
+/* Diagrams drawn for their real size, e.g. omstructure.svg */
+#content figure.wide img,
+#content figure.wide svg {
+    max-width: 100%;
+    height: auto;
+}
 figure figcaption {
     text-align: center;
     font-size: 10pt;

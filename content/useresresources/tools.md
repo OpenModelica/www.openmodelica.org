@@ -5,11 +5,11 @@ aliases: ["/openmodelicaworld/tools"]
 
 ## OpenModelica Open Source Tools
 
-{{< figure src="/images/omstructure.png" alt="omstructure" caption="Arrows denote data and control flow" >}}
+{{< svg-figure src="/images/omstructure.svg" class="wide" caption="Arrows denote data and control flow" >}}
 
 ### [Advanced Interactive OpenModelica Compiler (OMC)](/free-and-open-source-software/open-modelica-compiler-omc)
 
-{{< tool image="/images/ModelicaTools/OMShell.jpg" alt="omc structure" image-title="omc structure" link="/images/omstructure.png" >}}
+{{< tool image="/images/ModelicaTools/OMShell.jpg" alt="omc structure" image-title="omc structure" link="/images/omstructure.svg" >}}
 
 * Compiles Modelica code to C for Simulation.
 * Provides an API to query the loaded Modelica code.

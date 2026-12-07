@@ -1,0 +1,95 @@
+---
+config:
+  theme: base
+  look: classic
+  fontFamily: "'Open Sans', Arial, sans-serif"
+  fontSize: 16
+  htmlLabels: false
+  flowchart:
+    curve: basis
+    useMaxWidth: false
+    nodeSpacing: 15
+    rankSpacing: 30
+    padding: 10
+    wrappingWidth: 250
+  themeVariables:
+    fontFamily: "'Open Sans', Arial, sans-serif"
+    fontSize: 16px
+    primaryColor: "#e8effa"
+    primaryBorderColor: "#1b57b1"
+    primaryTextColor: "#333333"
+    lineColor: "#123d7d"
+    clusterBkg: "#ffffff"
+    clusterBorder: "#1b57b1"
+    titleColor: "#123d7d"
+---
+flowchart TB
+  %% Source of omstructure.svg. Regenerate with:
+  %%   mmdc -i omstructure.mmd -o omstructure.svg -b transparent --svgId omstructure \
+  %%     -c omstructure.mermaid.json
+
+  subgraph GUI["GUI clients"]
+    direction LR
+    OMEdit["OMEdit
+    Model editor"]
+    OMNotebook["OMNotebook
+    Notebooks"]
+    OMShell["OMShell
+    Interactive shell"]
+  end
+
+  subgraph Scripting["Scripting"]
+    direction LR
+    OMPython["OMPython"]
+    OMJulia["OMJulia"]
+    OMMatlab["OMMatlab"]
+    OMOctave["OMOctave"]
+  end
+
+  OMC["OMC
+  Interactive compiler server"]
+
+  subgraph Simulation["Simulation"]
+    direction LR
+    SimExe["Simulation
+    executable"]
+    OMSimulator["OMSimulator
+    FMI and SSP"]
+    Vis["3D
+    visualization"]
+  end
+
+  subgraph Analysis["Debugging and analysis"]
+    direction LR
+    Debugger["Debugger"]
+    OMSens["OMSens
+    Sensitivity
+    analysis"]
+  end
+
+  GUI <--> OMC
+  Scripting <--> OMC
+  OMC <--> Simulation
+  OMC <--> Analysis
+  SimExe --> Vis
+  OMEdit ~~~ OMNotebook ~~~ OMShell
+  OMPython ~~~ OMJulia ~~~ OMMatlab ~~~ OMOctave
+  OMSimulator ~~~ SimExe
+  Debugger ~~~ OMSens
+
+  click OMC href "/free-and-open-source-software/open-modelica-compiler-omc" _self
+  click OMEdit href "/free-and-open-source-software/omconnectioneditoromedit" _self
+  click OMNotebook href "/free-and-open-source-software/omnotebook" _self
+  click OMShell href "/free-and-open-source-software/open-modelica-shell-omshell" _self
+  click OMPython href "/free-and-open-source-software/ompython" _self
+  click OMJulia href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omjulia.html" _blank
+  click OMMatlab href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ommatlab.html" _blank
+  click OMOctave href "https://github.com/OpenModelica/OMOctave" _blank
+  click OMSimulator href "/free-and-open-source-software/omsimulator" _self
+  click SimExe href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/simulationflags.html" _blank
+  click Vis href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html#d-visualization" _blank
+  click Debugger href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/debugger.html" _blank
+  click OMSens href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/parametersensitivity.html#single-and-multi-parameter-sensitivities-with-omsens" _blank
+
+  classDef server fill:#1b57b1,stroke:#123d7d,color:#ffffff
+  class OMC server

@@ -1,0 +1,5 @@
+{{/* Inline SVG figure, so that its text can be selected and its links work. */}}
+<figure class="{{ .Get "class" }}">
+    {{ printf "static%s" (.Get "src") | readFile | safeHTML }}
+    {{ with .Get "caption" }}<figcaption><p>{{ . }}</p></figcaption>{{ end }}
+</figure>
