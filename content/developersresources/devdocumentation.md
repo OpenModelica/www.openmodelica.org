@@ -27,7 +27,7 @@ The tool mmtorust transpiles it to Rust.
 - [Scripting API](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/scripting_api.html): the functions that OMEdit and the scripts call.
 - [Modelica library documentation](https://build.openmodelica.org/Documentation/): the libraries that OpenModelica ships and the libraries in its package index.
 - [Library testing](https://libraries.openmodelica.org/branches/): the current status of the libraries with OpenModelica.
-- [Writing compliant libraries](https://trac.openmodelica.org/OpenModelica/wiki/WritingCompliantLibraries)
+- [Porting Modelica libraries to OpenModelica](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/porting.html): how to make a library comply with the Modelica specification.
 - [OMEdit translations](https://github.com/OpenModelica/OpenModelica/tree/master/OMEdit/OMEditLIB/Resources/nls): the menus and messages of OMEdit in other languages.
 
 ## Operating systems we support

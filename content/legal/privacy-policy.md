@@ -135,9 +135,9 @@ That processing is Google's, under [Google's privacy policy](https://policies.go
 ## Mailing lists and the forum
 
 * **Mailing lists.**
-  The OpenModelica Interest and Announce [mailing lists](/useresresources/mailing-list) are run with Mailman on `lists.liu.se`, operated by Linköping University.
+  The mailing lists [OpenModelica Interest](https://lists.liu.se/mailman/listinfo/openmodelicainterest.ida) and [OpenModelica Announce](https://lists.liu.se/mailman/listinfo/openmodelicaannounce1.ida) are run with Mailman on `lists.liu.se`, operated by Linköping University.
   If you subscribe, your e-mail address is stored there for as long as you stay subscribed, and messages you send are distributed to subscribers and kept in the list archive.
-  You can unsubscribe yourself at any time using the links on that page.
+  You can unsubscribe yourself at any time on the pages of the lists.
   Your address is not passed on to third parties.
 * **Forum.**
   The [forum](/forum) is a read-only archive of historical discussions.
