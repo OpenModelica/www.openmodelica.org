@@ -46,7 +46,7 @@ aliases: ["/openmodelicaworld/tools", "/free-and-open-source-software/modelica-d
 
 ### [Interactive OpenModelica Shell (OMShell)](/useresresources/tools/omshell)
 
-{{< tool image="/images/ModelicaTools/OMS.jpg" alt="omshell" link="/images/tools/OMShell_BouncingBall.png" >}}
+{{< tool image="/images/ModelicaTools/OMS.jpg" alt="OMShell" link="/images/tools/OMShell_BouncingBall.png" >}}
 
 * Interactive shell for OMC: evaluates commands and Modelica expressions, simulates and plots.
 * Keeps a command history and completes command names.
@@ -56,7 +56,7 @@ aliases: ["/openmodelicaworld/tools", "/free-and-open-source-software/modelica-d
 
 ### [OpenModelica Notebook (OMNotebook)](/useresresources/tools/omnotebook)
 
-{{< tool image="/images/ModelicaTools/OMNotebook.jpg" alt="omnotebook" link="/images/tools/OMNotebook_HelloWorld.png" >}}
+{{< tool image="/images/ModelicaTools/OMNotebook.jpg" alt="OMNotebook" link="/images/tools/OMNotebook_HelloWorld.png" >}}
 
 * A literate programming notebook for Modelica: text, models and simulations in one document.
 * Shows plots and LaTeX formulas in the document, and exports it to PDF.
