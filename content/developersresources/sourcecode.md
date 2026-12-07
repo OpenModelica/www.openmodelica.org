@@ -1,41 +1,37 @@
 ---
 title: "Source Code"
-aliases: ["developersresources/source-code"]
+aliases: ["/developersresources/source-code"]
 ---
 
-Source code can be fetched from:
+The source code of OpenModelica is on GitHub: <https://github.com/OpenModelica/OpenModelica>.
+There is also a read-only mirror: <https://openmodelica.org/git-readonly/OpenModelica.git>.
 
-- GitHub repository: <https://github.com/OpenModelica/OpenModelica>
-- OpenModelica read-only mirror: <https://openmodelica.org/git-readonly/OpenModelica.git>
+The repository has submodules.
+Clone it with them:
 
-Instructions on how to set up the Git repository and how to compile from sources are available in the [GitHub repository's README.md](https://github.com/OpenModelica/OpenModelica/blob/master/README.md).
+```bash
+git clone --recurse-submodules https://github.com/OpenModelica/OpenModelica.git
+```
 
-Development of OpenModelica takes place on the master branch.
-The preferred way to contribute is via pull requests, that are only accepted if they don't cause regressions in the testsuite.
-For more information on contributing, see the [GitHub repository's CONTRIBUTING.md](https://github.com/OpenModelica/OpenModelica/blob/master/CONTRIBUTING.md).
+The [README](https://github.com/OpenModelica/OpenModelica/blob/master/README.md) links to the build instructions for Linux, Windows and macOS.
+[CONTRIBUTING.md](https://github.com/OpenModelica/OpenModelica/blob/master/CONTRIBUTING.md) tells how to contribute.
+Contributions are pull requests on GitHub, which are only merged if they do not cause regressions in the testsuite.
+See [Developer Documentation](/developersresources/devdocumentation/) for more documentation.
 
-During development:
+## Branches and versions
 
-- Nightly builds for Windows and Linux are made available daily marked `x.y.z~dev-xxx`.
-- Stable development releases may be branched off once or twice in-between official releases, to make bug fixes available in a more stable way than with the nightly builds.
-- At the beginning of the official release process, a stable beta release marked `x.y.z-dev.beta.1` is branched off *master* for testing, while the development of the next release starts on the *master* branch.
-- Only bug fixes are added to the *beta* branch, possibly with more beta releases marked `x.y.z-dev.beta.xx`, until the official release is finally issued.
-- If critical issues are found after an official release `x.y.0`, bug fixes can be applied to the maintenance branch, eventually issuing one or more maintenance releases `x.y.z`.
+- The development is on the branch `master`.
+  The [nightly builds](/download/nightlybuildsdownload/) are built from it every day, with versions `x.y.z~dev-n-gcommit`, for example `2.0.0~dev-101-g1b4257e7bb`.
+- At the start of the release process of version `x.y`, the branch `maintenance/vx.y` is branched off `master`, and the beta release `x.y.0-dev.beta.1` is made from it.
+  The stable development builds are built from this branch.
+- Only bug fixes go into the maintenance branch, with more beta releases if necessary, until the release `x.y.0`.
+- If critical bugs are found after the release, the bug fixes go into the same branch, for maintenance releases `x.y.z`.
 
-## Nightly-Builds
+## Builds
 
-We provide experimental nightly builds for Windows (see [Download → Windows](/download/download-windows)) and Linux (see [Download → Linux](/download/download-linux)) between releases.
-You can use the nightly build to get the latest developments and help testing them and reporting bugs.
-You can also use them to access the latest bug fixes, that have not yet been included in a stable release.
-
-### Status of Nightly Builds
-
-- [Pipeline of LINUX_BUILDS](https://test.openmodelica.org/jenkins/job/LINUX_BUILDS/)
-
-## Explore
-
-- [The Directory Structure](https://build.openmodelica.org/omc/builds/) which contains nightly builds or older releases.
+- [Nightly builds](/download/nightlybuildsdownload/): the downloads and the status of the build pipelines.
+- [All builds](https://build.openmodelica.org/omc/builds/): the nightly builds and the older releases.
 
 ## Reporting bugs
 
-Reporting of bugs can be made through [GitHub]({{< param "bugreporting" >}}).
+Report bugs in the [issue tracker]({{< param "bugreporting" >}}).

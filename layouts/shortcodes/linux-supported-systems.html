@@ -1,0 +1,79 @@
+{{- /* Table of the Linux systems in /api/linux.json, with their end of life and compiler versions. */ -}}
+<table id="linux-supported-systems" class="table">
+    <thead>
+        <tr>
+            <th class="headerSort">OS</th>
+            <th class="headerSort">EOL</th>
+            <th class="headerSort">CMake</th>
+            <th class="headerSort">GCC</th>
+            <th class="headerSort">Clang</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="5">Loading the operating systems...</td>
+        </tr>
+    </tbody>
+</table>
+<script>
+    (function () {
+        var table = document.getElementById("linux-supported-systems");
+        var body = table.tBodies[0];
+        function message(text) {
+            body.innerHTML = "";
+            var cell = body.insertRow().insertCell();
+            cell.colSpan = 5;
+            cell.textContent = text;
+        }
+        function sortBy(column, ascending) {
+            var rows = Array.prototype.slice.call(body.rows);
+            rows.sort(function (a, b) {
+                var order = a.cells[column].textContent.localeCompare(
+                    b.cells[column].textContent,
+                    undefined,
+                    { numeric: true, sensitivity: "base" },
+                );
+                return ascending ? order : -order;
+            });
+            rows.forEach(function (row) {
+                body.appendChild(row);
+            });
+        }
+        Array.prototype.forEach.call(table.tHead.rows[0].cells, function (header, column) {
+            var ascending = false;
+            header.addEventListener("click", function () {
+                ascending = !ascending;
+                sortBy(column, ascending);
+            });
+        });
+        fetch("/api/linux.json")
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error(response.status);
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                var deb = (data.deb && data.deb.amd64) || [];
+                var rpm = Object.keys((data.rpm && data.rpm.amd64) || {});
+                var systems = deb.concat(rpm);
+                if (!systems.length) {
+                    message("The operating systems are not available.");
+                    return;
+                }
+                var pkg = data.pkg || {};
+                body.innerHTML = "";
+                systems.forEach(function (os) {
+                    var row = body.insertRow();
+                    row.insertCell().textContent = os;
+                    row.insertCell().textContent = (data.eol || {})[os] || "–";
+                    ["cmake", "gcc", "clang"].forEach(function (tool) {
+                        row.insertCell().textContent = (pkg[tool] || {})[os] || "–";
+                    });
+                });
+            })
+            .catch(function () {
+                message("The operating systems are not available.");
+            });
+    })();
+</script>
