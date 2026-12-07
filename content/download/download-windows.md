@@ -33,6 +33,19 @@ Run them, then install the nightly build with `openmodelicaup update latest`, or
 `openmodelicaup channels` lists the builds that you can install, and `openmodelicaup update` gets the newest build of the version that `omc` starts.
 To update openmodelicaup itself, run `openmodelicaup self update`.
 
+To install the newest nightly build every day, create a task in the Task Scheduler. In PowerShell:
+
+```powershell
+$exe = (Get-Command openmodelicaup).Source
+$action = New-ScheduledTaskAction -Execute conhost.exe -Argument "--headless `"$exe`" update latest"
+$trigger = New-ScheduledTaskTrigger -Daily -At 05:00Z
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+Register-ScheduledTask -TaskName 'openmodelicaup nightly' -Action $action -Trigger $trigger -Settings $settings
+```
+
+The task runs at 05:00 UTC without a window. If the computer is off or asleep at that time, the task runs as soon as it can.
+`Start-ScheduledTask 'openmodelicaup nightly'` runs it now, and `Unregister-ScheduledTask 'openmodelicaup nightly'` removes it.
+
 Release notes for all releases are available on [GitHub](https://github.com/OpenModelica/OpenModelica/releases/).
 An overview of the plan for future releases is available in the [roadmap]({{< param "roadmap" >}}).
 
