@@ -76,17 +76,6 @@ The purpose of OMShell is to provide an interactive environment for working with
 
 {{< /tool >}}
 
-### [OMOptim](/research/omoptim "OMOptim")
-
-{{< tool image="/images/ModelicaTools/OMOptim.jpg" alt="OMOptium" link="/images/ModelicaTools/OMOptiumInterface.jpg" title="OMOptim GUI" target="_blank" >}}
-
-* OMOptim facilitates optimization in engineering.
-* OMOptim extends the capabilities of OpenModelica towards design optimization.
-* It can be used to the increase energy efficiency of an industrial process.
-* Click the thumbnail for a screenshot.
-
-{{< /tool >}}
-
 ### [Modelica Development Tooling (MDT)](https://github.com/OpenModelica/MDT)
 
 {{< tool image="/images/MDT/MDT.jpg" alt="MDT Screenshot" link="/images/MDT/MDT.jpg" target="_blank" >}}
