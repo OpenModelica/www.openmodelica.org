@@ -94,10 +94,13 @@
             <li class="item-151 deeper parent">
                 <a href="#">Events</a>
                 <ul class="nav-child unstyled small">
+                    {{ $workshops := where .Site.RegularPages ".CurrentSection.RelPermalink" "=" "/events/openmodelica-workshop/" }}
                     <li>
-                        <a href="#">OpenModelica Workshop</a>
+                        <a href="{{ (index $workshops.ByDate.Reverse 0).RelPermalink }}"
+                            >OpenModelica Workshop</a
+                        >
                         <ul class="nav-child unstyled small">
-                            {{ range where .Site.RegularPages ".CurrentSection.RelPermalink" "=" "/events/openmodelica-workshop/" }}
+                            {{ range $workshops }}
                                 <li>
                                     <a href="{{ .Params.external_url | default .RelPermalink }}"
                                         >{{ .Title }}</a
