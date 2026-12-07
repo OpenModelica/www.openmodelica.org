@@ -198,7 +198,7 @@ getJSON('/api/linux.json', function(err, data) {
 });
 </script>
 
-<img src="/images/ubuntu-logo.gif" alt="" width="80" height="80" /> <img src="/images/debian_splash.png" alt="" width="80" height="80" />
+<img src="/images/ubuntu-logo.gif" alt="Ubuntu" width="80" height="80" /> <img src="/images/debian_splash.png" alt="Debian" width="80" height="80" />
 
 We provide .deb packages for the following Debian and Ubuntu versions:
 <span id="debian-os-names">LTS versions of both and non-LTS versions of the latest Ubuntu (x86, amd64, and armv7).
@@ -300,7 +300,7 @@ sudo apt-get install omc
 
 ## RPM packages
 
-<img src="/images/rpm-package.png" alt="" width="80" height="80" />
+<img src="/images/rpm-package.png" alt="RPM" width="80" height="80" />
 
 To add the OpenModelica yum/dnf repository to your system, choose your OS below and run the command(s):
 

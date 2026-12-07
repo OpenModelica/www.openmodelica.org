@@ -32,6 +32,19 @@ Simulation is the runtime solution of such an equation system using a solver sch
 
 ## Modelica Optimization Extension
 
+```modelica
+optimization DIMin(objective=finalTime, startTime=0,
+                   finalTime(free=true, initialGuess=1))
+  DoubleIntegrator di(u(free=true, initialGuess=0.0));
+constraint
+  di.x(finalTime) = 0.5;
+  di.x_dot(finalTime) = 0;
+  0.2*cos(15*di.x) + di.x_dot <= 1;
+  di.u <= 5;
+  di.u >= -5;
+end DIMin;
+```
+
 ## Project Research Summary
 
 **Optimization methods**
@@ -59,7 +72,7 @@ Simulation is the runtime solution of such an equation system using a solver sch
 **Integrated Open Source Tool for Modeling and Optimization**
 
 - Equation oriented modeling tool, generation of efficient parallel code.
-- Partly based on OpenModelica, cooperation with Open‐Source Modelica Consortium (www\.openmodelica\.org)
+- Partly based on OpenModelica, cooperation with Open‐Source Modelica Consortium ([www.openmodelica.org](https://openmodelica.org))
 - Including performance problem traceability and localization.
 
 ## Example of Pipelined Parallel Inlined Solver Approach
@@ -85,14 +98,14 @@ Simulation is the runtime solution of such an equation system using a solver sch
 - NOx
 - Fuel consumption
 
-**Maximize**:
+**Maximize:**
 
-- Output torque/ response
+- Output torque/response
 
 **Tools:**
 
 - Optimizing gas exchange control
-- Optimize Fuel injection system
+- Optimizing fuel injection system
 
 ## References
 
@@ -100,6 +113,6 @@ Peter Fritzson. Principles of Object-Oriented Modeling and Simulation with Model
 
 Håkan Lundvall and Peter Fritzson. Automatic Parallelization using Pipelining for Equation Based Simulation Languages In proceedings of the 14th Workshop on Compilers for Parallel Computing (CPC'2009), Zurich, Switzerland, Jan 7-9, 2009.
 
-Kaj Holmberg, Martin Joborn, Kennet Melin. Lagrangian Based Heuristics for the Multicommodity Network Flow Problem with Fixed Costs on Paths. Europ.. Jour. of Operational Research 188, pp 101-108, 2008
+Kaj Holmberg, Martin Joborn, Kennet Melin. Lagrangian Based Heuristics for the Multicommodity Network Flow Problem with Fixed Costs on Paths. European Journal of Operational Research 188, pp 101-108, 2008.
 
 Lars Eriksson, Johan Wahlström, and Markus Klein, Physical Modeling of Turbocharged Engines and Parameter Identification. pp. 59\-\-79. Springer Verlag. In: Automotive Model Predictive Control: Models, Methods and Applications, Editors: del Re, Allgöwer, Glielmo, Guardiola, and Kolmanovsky, 2009

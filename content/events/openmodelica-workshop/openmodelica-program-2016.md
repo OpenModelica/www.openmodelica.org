@@ -20,8 +20,8 @@ Download printable version of the program [HERE](/images/docs/openmodelica2016/O
 
 | Time | Speakers | Talk |
 | --- | --- | --- |
-| 8.40-9.00 | Peter Fritzson, Director of OSMC (Linköping University) | [](/images/docs/openmodelica2015/OpenModelica2015-talk01-Peter-FritzsonOpenModelica-Workshop-Opening%20v1.pdf)[](/images/docs/openmodelica2015/OpenModelica2015-talk02-Franke_Optimization.pdf) [Workshop Opening, Status and Directions of OpenModelica](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk01-Peter-FritzsonOpenModelica-Workshop-Opening%20v2.pdf) |
-| 9.00-9.25 | Francesco Casella, Vice Director of OSMC (Politecnico di Milano) | [](/images/docs/openmodelica2015/OpenModelica2015-talk02-Franke_Optimization.pdf) [Modeling of Large-Scale Power Generation and Transmission Networks](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk02-Francesco-%20Modeling%20of%20Large-Scale%20Power.pdf) |
+| 8.40-9.00 | Peter Fritzson, Director of OSMC (Linköping University) | [Workshop Opening, Status and Directions of OpenModelica](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk01-Peter-FritzsonOpenModelica-Workshop-Opening%20v2.pdf) |
+| 9.00-9.25 | Francesco Casella, Vice Director of OSMC (Politecnico di Milano) | [Modeling of Large-Scale Power Generation and Transmission Networks](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk02-Francesco-%20Modeling%20of%20Large-Scale%20Power.pdf) |
 | 9.25-09.50 | Lars Eriksson (Linköping University) | [Turbocharged Gasoline and Diesel Engine Library with Applications](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk03-LarsEriksson-Turbocharged%20Gasoline%20and%20Diesel%20Engine%20.pdf) |
 | 09.50-10.15 | Lennart Ochel and Christoph Brinkrolf (FH Bielefeld) | [On the interaction of VANESA, PNlib and OpenModelica](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk04-Lennart%20Ochel-On%20the%20interaction%20of%20VANESA.pdf) |
 | 10.15-10.45 | Coffee |  |
@@ -50,7 +50,7 @@ Download printable version of the program [HERE](/images/docs/openmodelica2016/O
 | Time | Speakers | Talk |
 | --- | --- | --- |
 | 15.10-15.30 | Jan Šilar (Charles University, Prague) | [Partial Differential Equations in Modelica](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk12-JanSilar-Partial%20Differential%20Equations%20in%20Modelica.pdf) |
-| 15.30-15.50 | Gustaf Thorslund (Linköping University) | [](/images/docs/openmodelica2015/OpenModelica2015-talk12%20Initialization_Ochel.pdf)[Implementation and evaluation of a PDE-solver using ParModelica](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk13-Gustaf_Thorslund-Implementation%20and%20evaluation%20PDE%20ParModelica.pdf) |
+| 15.30-15.50 | Gustaf Thorslund (Linköping University) | [Implementation and evaluation of a PDE-solver using ParModelica](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk13-Gustaf_Thorslund-Implementation%20and%20evaluation%20PDE%20ParModelica.pdf) |
 | 15.50-16.10 | Mahder Gebremedhin (Linköping University) | [Dynamic load balancing in parallelization of equation-based models](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk14-MahderGebremedhin-Dynamic%20load%20balancing%20.pdf) |
 | 16.10-16.25 | Martin Sjölund, Arunkumar Palanisamy and Peter Fritzson (Linköping University) | [Generating OpenModelica web books including mathematical typesetting from OMNotebooks](/images/M_images/OpenModelicaWorkshop_2016/OpenModelica2016-talk15-Arunkumar-Generating%20OpenModelica%20Webbook.pdf) |
 | 16.30-17.00 | Panel Discussion Chair: Peter Fritzson | Future Directions of OpenModelica |
