@@ -1,6 +1,6 @@
 ---
 title: "Efficient Traceable Model-Based Dynamic Optimization – EDOp"
-aliases: ["/research/omoptim/edop"]
+aliases: ["/research/omoptim/edop", "/research/omoptim"]
 ---
 
 The main goal of this project is to develop a more effective model-based optimization approach by integrating optimization into the model-based development process.

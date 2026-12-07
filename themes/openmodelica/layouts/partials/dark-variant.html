@@ -1,0 +1,14 @@
+{{- /* Returns "<name>_dark<ext>" for a site path "/<name><ext>" if that file
+    exists in static/, and "" otherwise. */
+-}}
+{{- $dark := "" -}}
+{{- if and (hasPrefix . "/") (not (hasPrefix . "//")) -}}
+    {{- $ext := path.Ext . -}}
+    {{- if $ext -}}
+        {{- $candidate := printf "%s_dark%s" (strings.TrimSuffix $ext .) $ext -}}
+        {{- if fileExists (printf "static%s" $candidate) -}}
+            {{- $dark = $candidate -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $dark -}}

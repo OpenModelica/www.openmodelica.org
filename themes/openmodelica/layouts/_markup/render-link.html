@@ -1,5 +1,7 @@
 {{- /* Links to other websites and to documents such as PDFs, e.g. research
-    papers, open in a new tab; links to pages of this website do not. */
+    papers, open in a new tab; links to pages of this website do not.
+    A link to an image with a "<name>_dark<ext>" file next to it is written
+    twice, and the stylesheet shows the one for the color scheme. */
 -}}
 {{- $url := urls.Parse .Destination -}}
 {{- $own := slice "" "openmodelica.org" "www.openmodelica.org" -}}
@@ -8,4 +10,9 @@
 {{- $attrs := printf `href="%s"` (htmlEscape .Destination) -}}
 {{- with .Title }}{{ $attrs = printf `%s title="%s"` $attrs (htmlEscape .) }}{{ end -}}
 {{- if $newTab }}{{ $attrs = printf `%s target="_blank" rel="noopener"` $attrs }}{{ end -}}
-{{- printf "<a %s>%s</a>" $attrs .Text | safeHTML -}}
+{{- with partial "dark-variant.html" .Destination -}}
+    {{- $darkAttrs := replace $attrs (printf `href="%s"` (htmlEscape $.Destination)) (printf `href="%s"` (htmlEscape .)) -}}
+    {{- printf `<a class="light-only" %s>%s</a><a class="dark-only" %s>%s</a>` $attrs $.Text $darkAttrs $.Text | safeHTML -}}
+{{- else -}}
+    {{- printf "<a %s>%s</a>" $attrs .Text | safeHTML -}}
+{{- end -}}

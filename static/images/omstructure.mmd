@@ -5,6 +5,7 @@ config:
   fontFamily: "'Open Sans', Arial, sans-serif"
   fontSize: 16
   htmlLabels: false
+  themeCSS: "text { white-space: pre; }"
   flowchart:
     curve: basis
     useMaxWidth: false
@@ -12,6 +13,9 @@ config:
     rankSpacing: 30
     padding: 10
     wrappingWidth: 250
+    subGraphTitleMargin:
+      top: 10
+      bottom: 6
   themeVariables:
     fontFamily: "'Open Sans', Arial, sans-serif"
     fontSize: 16px
@@ -75,15 +79,15 @@ flowchart TB
   OMSimulator ~~~ SimExe
   Debugger ~~~ OMSens
 
-  click OMC href "/free-and-open-source-software/open-modelica-compiler-omc" _self
-  click OMEdit href "/free-and-open-source-software/omconnectioneditoromedit" _self
-  click OMNotebook href "/free-and-open-source-software/omnotebook" _self
-  click OMShell href "/free-and-open-source-software/open-modelica-shell-omshell" _self
-  click OMPython href "/free-and-open-source-software/ompython" _self
-  click OMJulia href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omjulia.html" _blank
-  click OMMatlab href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/ommatlab.html" _blank
-  click OMOctave href "https://github.com/OpenModelica/OMOctave" _blank
-  click OMSimulator href "/free-and-open-source-software/omsimulator" _self
+  click OMC href "/useresresources/tools/omc" _self
+  click OMEdit href "/useresresources/tools/omedit" _self
+  click OMNotebook href "/useresresources/tools/omnotebook" _self
+  click OMShell href "/useresresources/tools/omshell" _self
+  click OMPython href "/useresresources/tools/ompython" _self
+  click OMJulia href "/useresresources/tools/omjulia" _self
+  click OMMatlab href "/useresresources/tools/ommatlab" _self
+  click OMOctave href "/useresresources/tools/omoctave" _self
+  click OMSimulator href "/useresresources/tools/omsimulator" _self
   click SimExe href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/simulationflags.html" _blank
   click Vis href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/omedit.html#d-visualization" _blank
   click Debugger href "https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/debugger.html" _blank

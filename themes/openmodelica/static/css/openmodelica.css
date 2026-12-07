@@ -392,6 +392,25 @@ figure img {
     max-width: 100%;
     height: auto;
 }
+/* Images with a dark variant, see layouts/_markup/render-link.html */
+.dark-only {
+    display: none;
+}
+/* Light screenshots would blend into the grey page background */
+#content img[src^="/images/tools/"]:not(.hero-image) {
+    border: 1px solid #b0b0b0;
+}
+@media (prefers-color-scheme: dark) {
+    .light-only {
+        display: none;
+    }
+    .dark-only {
+        display: inline;
+    }
+    .dark-only img {
+        border: none;
+    }
+}
 figure figcaption {
     text-align: center;
     font-size: 10pt;
