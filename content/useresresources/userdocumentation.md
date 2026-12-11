@@ -11,7 +11,7 @@ Here you can find some useful documents and tutorials to move your first steps i
 - [Older versions of the User's Guide](/doc/OpenModelicaUsersGuide)
 - FMI with OpenModelica OMSimulator tool documentation as [pdf](/doc/OMSimulator/master/OMSimulator/UsersGuide/pdf/OMSimulator.pdf) and [html](/doc/OMSimulator/master/OMSimulator/UsersGuide/html/)
 - Step-by-step interactive [spokentutorial](https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&search_language=English) of using OpenModelica
-- Interactive [OMWebbook](http://omwebbook.openmodelica.org/) with examples of Modelica textual modelling
+- Interactive [OMWebbook](https://omwebbook.openmodelica.org/) with examples of Modelica textual modelling
 
 OpenModelica users guide, this document contains a complete guide on OpenModelica usage form the user point of view, OMEdit connection editor, MDT Eclipse Plugin, Dynamic Optimization, OMSens for sensitivity analysis and optimization, OMNotebook, Equation and algorithmic code Modelica debugger, Modelica, Python and Matlab scripting including description of the full API.
 
