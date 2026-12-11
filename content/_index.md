@@ -12,7 +12,7 @@ Also included are a graphical user interface for modeling and simulation, and an
 - A [Modelica tutorial](/images/M_images/250908-ModelicaTutorial-PeterFritzson-2025.pdf) and [slides](/images/M_images/Modelica-OpenModelica-slides.pdf) about Modelica and OpenModelica
 - [Books](/research/books) about [Modelica](https://modelica.org)
 - Step-by-step [spoken tutorials](https://spoken-tutorial.org/tutorial-search/?search_foss=OpenModelica&search_language=English) for beginners
-- The interactive [OMWebbook](http://omwebbook.openmodelica.org/) and [textbook companions](https://om.fossee.in/textbook-companion/completed-books) with exercises
+- The interactive [OMWebbook](https://omwebbook.openmodelica.org/) and [textbook companions](https://om.fossee.in/textbook-companion/completed-books) with exercises
 {{< /card >}}
 {{< card title="Use OpenModelica" >}}
 - The [user documentation](/useresresources/userdocumentation)
