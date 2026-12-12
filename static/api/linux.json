@@ -1,8 +1,8 @@
 {
     "version": {
         "release": "1.27.2",
-        "stable": "1.28.0~dev.beta.1-17-g69f6811",
-        "nightly": "2.0.0~dev-115-g75134f7cf8"
+        "stable": "1.28.0~dev.beta.1-19-ge970447",
+        "nightly": "2.0.0~dev-182-g00c292610b"
     },
     "deb": {
         "amd64": [
@@ -79,8 +79,8 @@
         "el8"
     ],
     "rust": {
-        "latest": "2.0.0~dev-115-g75134f7cf8",
-        "rust-1.28": "1.28.0~dev.beta.1-17-g69f6811bb4"
+        "latest": "2.0.0~dev-182-g00c292610b",
+        "rust-1.28": "1.28.0~dev.beta.1-19-ge970447720"
     },
     "eol": {
         "bookworm": "2028-06-30",
