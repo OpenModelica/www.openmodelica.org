@@ -1,8 +1,8 @@
 {
     "version": {
         "release": "1.27.2",
-        "stable": "1.28.0~dev.beta.1-20-g920d726",
-        "nightly": "2.0.0~dev-202-gc3f126b5d8"
+        "stable": "1.28.0~dev.beta.1-21-g6b0e63f",
+        "nightly": "2.0.0~dev-229-gb64727d7a6"
     },
     "deb": {
         "amd64": [
@@ -31,27 +31,22 @@
     "rpm": {
         "amd64": {
             "el10": [
-                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "el8": [
-                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "el9": [
-                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc44": [
-                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc45": [
-                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ]
@@ -79,7 +74,7 @@
         "el8"
     ],
     "rust": {
-        "latest": "2.0.0~dev-202-gc3f126b5d8",
+        "latest": "2.0.0~dev-229-gb64727d7a6",
         "rust-1.28": "1.28.0~dev.beta.1-20-g920d7267e1"
     },
     "eol": {
