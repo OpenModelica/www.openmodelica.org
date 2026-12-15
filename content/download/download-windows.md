@@ -18,6 +18,7 @@ Nightly Build
   * intended to make the latest developments and enhancements available for testers and developers, not for productive usage
   * features that are not subject to regression testing may get broken between one nightly build and the next
   * built with the new Rust version of the OpenModelica compiler, which is not yet used in the official releases
+  * there are now many options to compile the generated C code, see the [User Guide](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/introduction.html#c-compilers-on-windows). The default for windows is to use the locally installed Visual Studio compiler, if present. The experimental wasm-jit option directly generates executable code, so there is actually no need to compile any C code at all.
   * current nightly builds **<span class="om-builds-version" data-dir="latest">{{< param "current_version.nightly" >}}</span>**: <span class="om-builds" data-platform="windows" data-dir="latest">[download](https://build.openmodelica.org/omc/builds/windows/latest/)</span>
 
 [openmodelicaup](https://github.com/OpenModelica/openmodelicaup) installs the nightly build, the pre-release and the releases from 1.14 on without the installer and without administrator rights, and keeps them up to date: an update downloads only the files that changed.
