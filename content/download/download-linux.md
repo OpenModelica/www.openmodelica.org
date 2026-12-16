@@ -402,7 +402,8 @@ openmodelicaup default latest    # omc and OMEdit start the nightly build
 ```
 
 To update openmodelicaup itself, run `openmodelicaup self update`.
-To simulate a model, install clang and make; to export an FMU, also install cmake.
+To simulate a model with the default code generator (`C`), install clang and make; to export an FMU, also install cmake.
+In the nightly build, the code generators `cranelift`, `llvm` and `wasm-jit` need no C compiler, see [Code Generators and C Compilers](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/introduction.html#code-generators-and-c-compilers) in the User's Guide.
 
 ## Source Code
 

@@ -27,14 +27,15 @@ The disk image contains only OMEdit (no OMNotebook, OMShell or OMPlot); the omc 
    ```
 
    Do this again each time you install a new version.
-3. To simulate with the default target language (C), you need a C compiler.
+3. To simulate with the default code generator (`C`), you need a C compiler.
    Install the Xcode command-line tools:
 
    ```bash
    xcode-select --install
    ```
 
-   Alternatively, set *Tools > Options > Simulation > Target Language* to `wasm-jit`.
-   This target does not use a C compiler.
+   Alternatively, set *Tools > Options > Simulation > Target Language* to `wasm-jit`, or in the nightly build also to `cranelift` or `llvm`.
+   These code generators need no C compiler.
+   See [Code Generators and C Compilers](https://openmodelica.org/doc/OpenModelicaUsersGuide/latest/introduction.html#code-generators-and-c-compilers) in the User's Guide.
 
 <script src="/js/rust-builds.js"></script>
