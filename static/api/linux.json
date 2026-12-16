@@ -1,7 +1,7 @@
 {
     "version": {
         "release": "1.27.2",
-        "stable": "1.28.0~dev.beta.1-23-gb8f4677",
+        "stable": "1.28.0~dev.beta.1-24-gc4fe18b",
         "nightly": "2.0.0~dev-239-g4ec4d518f3"
     },
     "deb": {
