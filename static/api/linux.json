@@ -1,8 +1,8 @@
 {
     "version": {
         "release": "1.27.2",
-        "stable": "1.28.0~dev.beta.1-21-g6b0e63f",
-        "nightly": "2.0.0~dev-229-gb64727d7a6"
+        "stable": "1.28.0~dev.beta.1-23-gb8f4677",
+        "nightly": "2.0.0~dev-239-g4ec4d518f3"
     },
     "deb": {
         "amd64": [
@@ -31,22 +31,27 @@
     "rpm": {
         "amd64": {
             "el10": [
+                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "el8": [
+                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "el9": [
+                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc44": [
+                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ],
             "fc45": [
+                "openmodelica-1.28",
                 "openmodelica-rust-1.28",
                 "openmodelica-nightly"
             ]
@@ -74,8 +79,8 @@
         "el8"
     ],
     "rust": {
-        "latest": "2.0.0~dev-229-gb64727d7a6",
-        "rust-1.28": "1.28.0~dev.beta.1-20-g920d7267e1"
+        "latest": "2.0.0~dev-239-g4ec4d518f3",
+        "rust-1.28": "1.28.0~dev.beta.1-24-gc4fe18bb2b"
     },
     "eol": {
         "bookworm": "2028-06-30",
