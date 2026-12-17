@@ -1,7 +1,7 @@
 {
     "version": {
         "release": "1.27.2",
-        "stable": "1.28.0~dev.beta.1-24-gc4fe18b",
+        "stable": "1.28.0~dev.beta.1-29-g92298d6",
         "nightly": "2.0.0~dev-239-g4ec4d518f3"
     },
     "deb": {
@@ -80,7 +80,7 @@
     ],
     "rust": {
         "latest": "2.0.0~dev-239-g4ec4d518f3",
-        "rust-1.28": "1.28.0~dev.beta.1-24-gc4fe18bb2b"
+        "rust-1.28": "1.28.0~dev.beta.1-29-g92298d6d33"
     },
     "eol": {
         "bookworm": "2028-06-30",
