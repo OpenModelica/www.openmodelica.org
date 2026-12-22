@@ -2,7 +2,7 @@
     "version": {
         "release": "1.27.2",
         "stable": "1.28.0~dev.beta.2",
-        "nightly": "2.0.0~dev-321-g285a007da3"
+        "nightly": "2.0.0~dev-337-ge5f7b0c6c0"
     },
     "deb": {
         "amd64": [
@@ -79,7 +79,7 @@
         "el8"
     ],
     "rust": {
-        "latest": "2.0.0~dev-321-g285a007da3",
+        "latest": "2.0.0~dev-337-ge5f7b0c6c0",
         "rust-1.28": "1.28.0~dev.beta.1-29-g92298d6d33"
     },
     "eol": {
