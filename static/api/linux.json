@@ -2,7 +2,7 @@
     "version": {
         "release": "1.28.0",
         "stable": "1.28.0",
-        "nightly": "2.0.0~dev-353-gea6b1f098b"
+        "nightly": "2.0.0~dev-410-g0b11080986"
     },
     "deb": {
         "amd64": [
@@ -79,7 +79,7 @@
         "el8"
     ],
     "rust": {
-        "latest": "2.0.0~dev-353-gea6b1f098b",
+        "latest": "2.0.0~dev-410-g0b11080986",
         "rust-1.28": "1.28.0"
     },
     "eol": {
